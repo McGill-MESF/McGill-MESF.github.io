@@ -99,6 +99,6 @@ These should belong to a club email, never to one student. Never write passwords
 
 | Account | Owner | Notes |
 |---|---|---|
-| GitHub | `[to be set up]` | |
+| GitHub | Organization `McGill-MESF` | Keep at least two execs as owners, and add the new ones before the old ones leave |
 | Hosting | GitHub Pages | Free, comes with the GitHub account |
 | Domain | `[not bought: waiting for EUS confirmation]` | |
