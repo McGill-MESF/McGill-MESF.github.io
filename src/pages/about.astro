@@ -1,0 +1,59 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import AlumniFirms from '../components/AlumniFirms.astro';
+import Banner from '../components/Banner.astro';
+import Credit from '../components/Credit.astro';
+import Drawing from '../components/Drawing.astro';
+import Base from '../layouts/Base.astro';
+import { clubName, findPhoto, getArms } from '../lib/site';
+const arms = await getArms();
+const image = (await getEntry('images', 'about'))!.data;
+const src = findPhoto('places', image.file)!;
+---
+<Base title="About" description="Why MESF exists, what it does, and why STEM students are a good fit for finance.">
+  <Banner title="About MESF" intro="McGill University's top finance club for STEM students." />
+
+  <section class="band"><div class="wrap beside flip">
+    <div class="stack">
+      <h2>Strong technical skills, and a career few people mention</h2>
+      <p class="lead">{clubName} was founded by a group of engineering students who were curious about careers in finance. It has since grown into a finance club for all STEM students.</p>
+      <p>Many STEM students are where our founders were. They have strong quantitative, programming and modelling skills, but no one has told them that finance is an option, or what it asks for. MESF exists to close that gap.</p>
+      <p>The club is still growing. In 2026, we merged with McGill Quant Research, whose project work now runs in our <a href={`/${arms[0]!.id}/`}>{arms[0]!.data.name}</a> arm.</p>
+    </div>
+    <figure>
+      <Picture src={src} alt={image.alt} formats={['avif', 'webp']} widths={[400, 640, 900, 1200]} sizes="(max-width: 44rem) 90vw, 33rem" />
+      <figcaption><Credit image={image} /></figcaption>
+    </figure>
+  </div></section>
+
+  <section class="band ink"><div class="wrap">
+    <h2>Our three goals</h2>
+    <ul class="goals drawn">
+      <li><Drawing name="community" /><h3>A community</h3><p>For STEM students who are interested in finance.</p></li>
+      <li><Drawing name="bridge" /><h3>A bridge</h3><p>Between those students and the people who recruit for finance firms.</p></li>
+      <li><Drawing name="work" /><h3>Applied experience</h3><p>Through project teams, so members leave with work they can show.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="fits-head">
+      <h2>Where your degree fits</h2>
+      <p class="lead">Finance is more than banking. These are some of the areas where STEM students' skills are used.</p>
+    </div>
+    <ul class="fits drawn">
+      <li><Drawing name="distribution" /><div><h3>Quantitative research and trading</h3><p>Researchers build models of how prices move. Traders decide what to buy and sell.</p><p class="draws"><span>Draws on</span> Statistics, optimization and stochastic processes, the mathematics of random change</p></div></li>
+      <li><Drawing name="risk" /><div><h3>Risk</h3><p>Measuring how much could be lost, and how likely that is.</p><p class="draws"><span>Draws on</span> Statistics and numerical methods</p></div></li>
+      <li><Drawing name="code" /><div><h3>Trading technology</h3><p>The software that carries market data and orders.</p><p class="draws"><span>Draws on</span> Software engineering</p></div></li>
+      <li><Drawing name="pylon" /><div><h3>Infrastructure and project finance</h3><p>Funding things like bridges, power plants and transit, and judging what is being built.</p><p class="draws"><span>Draws on</span> Civil, mechanical and electrical engineering</p></div></li>
+    </ul>
+  </div></section>
+
+  <AlumniFirms />
+
+  <section class="band"><div class="wrap stack">
+    <h2>Come and see for yourself</h2>
+    <p>Membership is free and open to all McGill students.</p>
+    <div class="actions"><a class="btn" href="/join/">Join MESF</a><a class="btn line" href="/events/">See our events</a></div>
+  </div></section>
+</Base>

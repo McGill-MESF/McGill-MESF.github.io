@@ -1,0 +1,210 @@
+# The team, 2026-2027. "order" sets the position within each team on the Team page.
+# teams: execs, quant or fund. Someone in two teams is shown in both, for example [execs, quant].
+# Leave department or linkedin empty to hide it.
+
+- id: noah-vaillancourt
+  order: 1
+  teams: [execs]
+  name: Noah Vaillancourt
+  role: President
+  department: Software Engineering
+  email: mesf.president@mcgilleus.ca
+  linkedin:
+
+- id: hugues-salmon
+  order: 2
+  teams: [execs]
+  name: Hugues Salmon
+  role: Vice President Administration
+  department: Computer Engineering
+  email: mesf.vpadministration@mcgilleus.ca
+  linkedin:
+
+- id: abdelmalek-zerhouni
+  order: 3
+  teams: [execs]
+  name: Abdelmalek Zerhouni
+  role: Vice President Operations
+  department: Computer Engineering
+  email: mesf.vpoperations@mcgilleus.ca
+  linkedin:
+
+- id: cyril-baladi
+  order: 4
+  teams: [execs]
+  name: Cyril Baladi
+  role: Vice President Finance
+  department: Civil Engineering
+  email: mesf.vpfinance@mcgilleus.ca
+  linkedin:
+
+- id: aya-shaban
+  order: 5
+  teams: [execs]
+  name: Aya Shaban
+  role: Vice President Marketing
+  department: Chemical Engineering
+  email: mesf.vpsocialmedia@mcgilleus.ca
+  linkedin:
+
+- id: ralph-zoghbi
+  order: 6
+  teams: [execs]
+  name: Ralph Zoghbi
+  role: Vice President Corporate Relations
+  department: Materials Engineering
+  email: mesf.vpoutreach@mcgilleus.ca
+  linkedin:
+
+- id: joanne-chaoui
+  order: 7
+  teams: [execs]
+  name: Joanne Chaoui
+  role: Vice President Strategy
+  department: Civil Engineering
+  email: mesf.vpstrategy@mcgilleus.ca
+  linkedin:
+
+- id: ayush-patel
+  order: 8
+  teams: [execs, quant]
+  name: Ayush Patel
+  role: Head of Quantitative Finance
+  department: Software Engineering
+  email: mesf.headquant@mcgilleus.ca
+  linkedin:
+
+- id: oscar-ham
+  order: 9
+  teams: [execs, fund]
+  name: Oscar Ham
+  role: Head of Fundamental Finance
+  department: Civil Engineering
+  email: mesf.headfinance@mcgilleus.ca
+  linkedin:
+
+- id: ronan-lorcy
+  order: 10
+  teams: [fund]
+  name: Ronan Lorcy
+  role: Project Leader
+  department: Mining Engineering
+  email: ronan.lorcy@mail.mcgill.ca
+  linkedin:
+
+- id: alexa-morcos
+  order: 11
+  teams: [fund]
+  name: Alexa Morcos
+  role: Project Leader
+  department: Mechanical Engineering
+  email: alexa.morcos@mail.mcgill.ca
+  linkedin:
+
+- id: mohamad-jawhar
+  order: 12
+  teams: [fund]
+  name: Mohamad Jawhar
+  role: Associate
+  department: Computer Engineering
+  email: mohamad.jawhar@mail.mcgill.ca
+  linkedin:
+
+- id: felix-montesano-van-de-put
+  order: 13
+  teams: [fund]
+  name: Felix Montesano Van de Put
+  role: Associate
+  department: Computer Engineering
+  email: felix.montesanovandeput@mail.mcgill.ca
+  linkedin:
+
+- id: sarah-kennedy
+  order: 14
+  teams: [fund]
+  name: Sarah Kennedy
+  role: Associate
+  department: Chemical Engineering
+  email: sarah.kennedy6@mail.mcgill.ca
+  linkedin:
+
+- id: jean-michel-georr
+  order: 15
+  teams: [quant]
+  name: Jean-Michel Georr
+  role: Project Leader
+  department: Global Engineering
+  email: jean-michel.georr@mail.mcgill.ca
+  linkedin:
+
+- id: ismael-ndiaye
+  order: 16
+  teams: [quant]
+  name: Ismael Ndiaye
+  role: Project Leader
+  department: Mathematics and Computer Science
+  email: ismael.ndiaye@mail.mcgill.ca
+  linkedin:
+
+- id: parsa-jafarian
+  order: 17
+  teams: [quant]
+  name: Parsa Jafarian
+  role: Associate
+  department: Software Engineering
+  email: parsa.jafarian@mail.mcgill.ca
+  linkedin:
+
+- id: lena-baniol
+  order: 18
+  teams: [quant]
+  name: Léna Baniol
+  role: Associate
+  department: Mechanical Engineering
+  email: lena.baniol@mail.mcgill.ca
+  linkedin:
+
+- id: samuel-coulombe
+  order: 19
+  teams: [quant]
+  name: Samuel Coulombe
+  role: Associate
+  department: Honours Mathematics and Computer Science
+  email: samuel.coulombe2@mail.mcgill.ca
+  linkedin:
+
+- id: mael-tok
+  order: 20
+  teams: [quant]
+  name: Mael Tok
+  role: Associate
+  department: Joint Honours Statistics and Computer Science
+  email: mael.tok@mail.mcgill.ca
+  linkedin:
+
+- id: eve-rabin
+  order: 21
+  teams: [quant]
+  name: Eve Rabin
+  role: Associate
+  department: Mathematics and Computer Science
+  email: eve.rabin@mail.mcgill.ca
+  linkedin:
+
+- id: david-mandres
+  order: 22
+  teams: [quant]
+  name: David Mandres
+  role: Associate
+  department: Statistics
+  email: david.mandres@mail.mcgill.ca
+  linkedin:
+
+- id: eric-he
+  order: 23
+  teams: [quant]
+  name: Eric He
+  role: Associate
+  department: Computer Science
+  email: eric.he@mail.mcgill.ca
+  linkedin:

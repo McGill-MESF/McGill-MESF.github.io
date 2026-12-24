@@ -1,0 +1,65 @@
+# The two project arms. Change a name here and it changes everywhere.
+# theme: the drawings and example on the page (quant or fund). photo: a file already used by an event. mark: the small drawing beside a term.
+# program and output are optional: the kinds of project an arm runs, and what they lead to.
+- id: quantitative-finance
+  order: 1
+  name: Quantitative Finance
+  short: quantitative
+  theme: quant
+  photo: squarepoint-lecture-hall-talk.jpg
+  lead: ayush-patel        # an id from team.yaml
+  summary: Using mathematics, statistics and code to study how markets behave. Projects here lean towards theory and research.
+  intro: This arm covers theoretical and research-oriented quantitative work. It suits STEM students who enjoy probability, modelling and programming, and want to see where those skills are used in finance.
+  terms:
+    - term: Quantitative research
+      mark: histogram
+      meaning: Using data and mathematical models to understand prices and risk, then testing whether an idea holds up.
+    - term: Stochastic process
+      mark: walk
+      meaning: A mathematical model of something that changes randomly over time, such as a share price.
+    - term: Numerical methods
+      mark: steps
+      meaning: Ways to compute an answer step by step when an equation has no neat solution.
+    - term: Optimization
+      mark: minimum
+      meaning: Finding the best choice under constraints, such as the mix of investments that keeps risk below a limit.
+
+- id: fundamental-finance
+  order: 2
+  name: Fundamental Finance
+  short: fundamental
+  theme: fund
+  photo: national-bank-boardroom.jpg
+  lead: oscar-ham
+  summary: Studying real deals, the way investment banks and private equity firms do. Teams work out what a company is worth and whether a deal makes sense.
+  intro: "This arm works on transactions: deals in which one company or fund buys another. It focuses on investment banking, which advises on those deals, and private equity, which buys companies to improve and later sell them. It suits STEM students who like asking how a business makes money and backing their answer with numbers."
+  program:
+    - title: Take-private buyout
+      drawing: office
+      text: Teams pick a company listed on a stock exchange and work out whether a private equity firm could buy it, partly with debt, and earn a good return.
+    - title: Deal case study
+      drawing: merger
+      text: Teams take a past merger or acquisition, rebuild the analysis behind it, and judge whether the price paid was fair.
+    - title: Industry sessions
+      drawing: lecture
+      text: Two are planned each semester. Teams present their work to investment banking or private equity professionals and get direct feedback.
+  output: "Both kinds of project lead to the same kind of presentation: an overview of the company and its market, the reasons for the deal, and a valuation."
+  terms:
+    - term: Leveraged buyout
+      mark: stack
+      meaning: Buying a company partly with borrowed money, which the company's own cash then helps repay.
+    - term: Take-private
+      mark: candles
+      meaning: Buying all the shares of a company listed on a stock exchange, so that they are no longer traded there.
+    - term: Valuation
+      mark: discount
+      meaning: Estimating what a company is worth, so you can compare it with the price being paid.
+    - term: Comparable companies
+      mark: peers
+      meaning: Similar businesses whose prices help show what the one you are studying could be worth.
+    - term: Synergies
+      mark: growth
+      meaning: The extra value two companies could create by combining, such as costs they no longer pay twice.
+    - term: Financial statements
+      mark: ledger
+      meaning: The reports a company publishes on its income, its cash, and what it owns and owes.

@@ -1,0 +1,28 @@
+---
+// A firm's logo and the events we have held with it. Used on the homepage.
+import type { CollectionEntry } from 'astro:content';
+import Placeholder from './Placeholder.astro';
+import { firmLogo, getSettings, isoDate, longDate } from '../lib/site';
+interface Props {
+  name: string;
+  logo?: string | null;
+  size?: number | null;
+  events: CollectionEntry<'events'>[];
+  /** Events still to come. They stay hidden here until the day after, when the browser shows them. */
+  upcoming?: CollectionEntry<'events'>[];
+}
+const { name, logo, size, events, upcoming = [] } = Astro.props;
+const { preview } = await getSettings();
+const mark = firmLogo(logo, size ?? undefined);
+---
+<h3>{mark ? <img {...mark} alt={name} loading="lazy" /> : name}</h3>
+<ul class="firm-events">
+  {[...[...upcoming].reverse(), ...events].map(({ id, data: { date, when, format } }) => (
+    <li hidden={upcoming.some((u) => u.id === id)} data-after={upcoming.some((u) => u.id === id) && date ? isoDate(date) : undefined}>
+      <a href={`/events/#${id}`}>
+        <span>{format}<span class="sr"> with {name}</span></span>
+        <span class="event-date">{when ?? (date && <time datetime={isoDate(date)}>{longDate(date)}</time>)}{!date && preview && <> <Placeholder what={when ? 'year' : 'date'} /></>}</span>
+      </a>
+    </li>
+  ))}
+</ul>

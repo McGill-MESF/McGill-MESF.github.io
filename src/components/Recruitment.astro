@@ -1,0 +1,8 @@
+---
+// One line on joining the team. It follows "status" in settings.yaml, and names no semester so it never goes out of date.
+import { getSettings } from '../lib/site';
+const { recruitment: r, social } = await getSettings();
+---
+{r.status === 'soon' && <>Applications are not open yet. Follow us on <a href={social.instagram}>Instagram</a> for the opening date.</>}
+{r.status === 'open' && <>Application dates are announced on <a href={social.instagram}>Instagram</a>.</>}
+{r.status === 'closed' && <>Applications are closed. Follow us on <a href={social.instagram}>Instagram</a> for the next opening date.</>}

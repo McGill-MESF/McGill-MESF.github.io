@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/mesf-full-white.png';
+import { clubName, getSettings } from '../lib/site';
+const { address, social } = await getSettings();
+---
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <Image class="foot-logo" src={logo} alt={clubName} width={240} densities={[1, 2, 3]} />
+      <address>{address.map((line) => <span>{line}</span>)}</address>
+      <ul>
+        <li><a href={social.linkedin}>LinkedIn</a></li>
+        <li><a href={social.instagram}>Instagram</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>A STEM-focused student club under the Engineering Undergraduate Society (EUS). MESF does not represent McGill University.</p>
+      <a href="/photo-credits/">Photo credits</a>
+    </div>
+  </div>
+</footer>

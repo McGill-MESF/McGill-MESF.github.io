@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ResearchCard from './ResearchCard.astro';
+interface Props { items: CollectionEntry<'research'>[] }
+const { items } = Astro.props;
+const years = [...new Set(items.map((i) => i.data.date.getUTCFullYear()))];
+const showFilters = items.length > 6;
+---
+{showFilters && (
+  <form class="filters" data-filters>
+    <label>Type<select name="type"><option value="">All types</option><option value="paper">Papers</option><option value="deck">Decks</option></select></label>
+    <label>Year<select name="year"><option value="">All years</option>{years.map((y) => <option>{y}</option>)}</select></label>
+  </form>
+  <p class="meta" role="status" data-count></p>
+)}
+<ul class="papers">{items.map((item) => <ResearchCard item={item} />)}</ul>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  form?.addEventListener('change', () => {
+    const chosen = new FormData(form);
+    const cards = [...document.querySelectorAll<HTMLElement>('.paper')];
+    cards.forEach((card) => {
+      card.hidden = ['type', 'year'].some((k) => chosen.get(k) && chosen.get(k) !== card.dataset[k]);
+    });
+    const shown = cards.filter((c) => !c.hidden).length;
+    document.querySelector('[data-count]')!.textContent = shown ? `${shown} of ${cards.length} shown` : 'Nothing matches. Try another type or year.';
+  });
+</script>

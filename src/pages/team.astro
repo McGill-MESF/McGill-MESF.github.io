@@ -1,0 +1,104 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Banner from '../components/Banner.astro';
+import Base from '../layouts/Base.astro';
+import { findPhoto, getArms, getSettings } from '../lib/site';
+const { teamTerm: TERM } = await getSettings();
+const people = (await getCollection('team'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({
+    id,
+    ...data,
+    photo: ['jpg', 'jpeg', 'png', 'webp'].map((x) => findPhoto('headshots', `${id}.${x}`)).find(Boolean),
+    initials: data.name.split(' ').slice(0, 2).map((w) => w[0]).join(''),
+  }));
+const [quant, fund] = await getArms();
+const teams = ([
+  ['execs', 'Executive team'],
+  ['quant', quant!.data.name],
+  ['fund', fund!.data.name],
+] as const)
+  .map(([id, name]) => ({ id, name, members: people.filter((p) => p.teams.includes(id)) }))
+  .filter((t) => t.members.length > 0);
+---
+<Base title="Team" description={`The STEM students who run MESF in ${TERM}.`}>
+  <Banner title="Our team" intro={TERM} />
+  <div class="band"><div class="wrap" data-tabs>
+    {/* Plain links to each group until the script below turns them into tabs. */}
+    <div class="tabs">
+      {teams.map((t, i) => <a href={`#${t.id}`} id={`tab-${t.id}`} aria-selected={i === 0 ? 'true' : undefined}>{t.name}</a>)}
+    </div>
+    {teams.map((t) => (
+    <section class="panel" id={t.id}>
+      <h2 class="team-name">{t.name}</h2>
+      <ul class="team">
+        {t.members.map((p) => (
+          <li class="person" id={p.teams[0] === t.id ? p.id : undefined}>
+            {p.photo
+              ? <Picture class="portrait" src={p.photo} alt={`Portrait of ${p.name}`} formats={['avif', 'webp']} widths={[200, 400, 640, 800]} sizes="(max-width: 44rem) 6rem, 26rem" />
+              : <div class="portrait initials" aria-hidden="true">{p.initials}</div>}
+            <div>
+              <h3>{p.name}</h3>
+              <p class="role">{p.role}</p>
+              {p.department && <p class="meta">{p.department}</p>}
+              <div class="links">
+                <a href={`mailto:${p.email}`}>{p.email.split('@')[0]}<wbr />@{p.email.split('@')[1]}</a>
+                {p.linkedin && <a href={p.linkedin}>LinkedIn<span class="sr">, {p.name}</span></a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+    ))}
+  </div></div>
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('[data-tabs]');
+      const list = root.querySelector('.tabs');
+      const tabs = [...list.children];
+      const panels = tabs.map((t) => document.getElementById(t.hash.slice(1)));
+      const select = (n) => tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', i === n);
+        t.tabIndex = i === n ? 0 : -1;
+        panels[i].hidden = i !== n;
+      });
+      // An address can point to a team (#quant) or to one person (#ayush-patel).
+      const follow = () => {
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        const n = target ? panels.findIndex((p) => p.contains(target)) : -1;
+        if (n < 0) return;
+        select(n);
+        (target === panels[n] ? list : target).scrollIntoView();
+      };
+      root.classList.add('is-tabbed');
+      list.setAttribute('role', 'tablist');
+      list.setAttribute('aria-label', 'Teams');
+      tabs.forEach((t, i) => {
+        t.setAttribute('role', 'tab');
+        t.setAttribute('aria-controls', panels[i].id);
+        panels[i].setAttribute('role', 'tabpanel');
+        panels[i].setAttribute('aria-labelledby', t.id);
+        const open = () => { select(i); history.replaceState(history.state, '', t.hash); };
+        t.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          open();
+        });
+        t.addEventListener('keydown', (e) => {
+          const last = tabs.length - 1;
+          const to = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i ? i - 1 : last, Home: 0, End: last }[e.key];
+          if (e.key === ' ') { e.preventDefault(); open(); }
+          if (to === undefined) return;
+          e.preventDefault();
+          tabs[to].focus();
+          tabs[to].click();
+        });
+      });
+      select(0);
+      follow();
+      addEventListener('hashchange', follow);
+    })();
+  </script>
+</Base>

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+.claude/settings.local.json
+
+# Internal: the brief and original files. The repository may become public.
+ressources/
+proposal/
+TODO.md
+
+# Event photos stay out of Git until the people and firms shown have agreed.
+# To allow one, add a line below such as:  !src/assets/events/my-photo.jpg
+src/assets/events/*
+!src/assets/events/README.md

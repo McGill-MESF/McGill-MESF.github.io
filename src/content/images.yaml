@@ -1,0 +1,21 @@
+# Place photos. The credit lives with the photo, so replacing one replaces both.
+# Credits appear on the Photo Credits page. The McGill photo also shows its credit on the About page.
+- id: hero
+  file: campus-and-downtown-hero.jpg
+  alt: McGill's campus at dusk with downtown Montreal's towers behind it
+  creditName: Narno Beats
+  creditUrl: https://unsplash.com/@narnobeats
+  creditSource: Unsplash
+
+- id: join
+  file: arts-building-dome.jpg
+  alt: The green dome of McGill's Arts Building in winter
+  creditName: Benjamin Riot
+  creditUrl: https://unsplash.com/@benjaminrb
+  creditSource: Unsplash
+
+# McGill University owns this photo. Always show it whole: no crop, overlay or colour change.
+- id: about
+  file: macdonald-engineering.jpg
+  alt: The stone facade of McGill's Macdonald Engineering Building in sunlight
+  creditName: McGill University/Université McGill

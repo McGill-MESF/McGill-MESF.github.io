@@ -1,0 +1,31 @@
+# Firms and universities where MESF alumni have gone. Only list one when you know who went there.
+# Lowest order number first: the wall fills from the top left.
+# Until a logo is added, the firm's name is shown in the site's heading font.
+#
+# - id: firm-name
+#   order: 1
+#   name: Firm Name
+#   logo: firm-name.svg    # optional, file name inside src/assets/alumni/ or src/assets/partners/
+#   size: 0.9              # optional: makes a logo that looks too big (below 1) or too small (above 1) match the rest
+
+- { id: citadel, order: 1, name: Citadel, logo: citadel.svg }
+- { id: morgan-stanley, order: 2, name: Morgan Stanley, logo: morgan-stanley.svg }
+- { id: squarepoint, order: 3, name: Squarepoint Capital, logo: squarepoint.png, size: 1.2 }
+- { id: mckinsey-company, order: 4, name: McKinsey & Company, logo: mckinsey-company.svg, size: 1.05 }
+- { id: bcg, order: 5, name: Boston Consulting Group, logo: bcg.svg, size: 0.7 }
+- { id: bain-company, order: 6, name: Bain & Company, logo: bain-company.svg }
+- { id: university-of-oxford, order: 7, name: University of Oxford, logo: university-of-oxford.svg, size: 1.12 }
+- { id: spacex, order: 8, name: SpaceX, logo: spacex.svg }
+- { id: columbia-university, order: 9, name: Columbia University, logo: columbia-university.svg, size: 1.2 }
+- { id: la-caisse, order: 10, name: La Caisse, logo: la-caisse.svg }
+- { id: national-bank-of-canada, order: 11, name: National Bank of Canada, logo: national-bank-of-canada.svg }
+- { id: cibc, order: 12, name: CIBC, logo: cibc.svg, size: 0.88 }
+- { id: kpmg, order: 13, name: KPMG, logo: kpmg.svg, size: 0.92 }
+- { id: airbus, order: 14, name: Airbus, logo: airbus.svg, size: 0.88 }
+- { id: amd, order: 15, name: AMD, logo: amd.svg, size: 0.85 }
+- { id: glencore, order: 16, name: Glencore, logo: glencore.svg }
+- { id: pratt-whitney, order: 17, name: Pratt & Whitney, logo: pratt-whitney.svg }
+- { id: lyft, order: 18, name: Lyft, logo: lyft.svg, size: 0.8 }
+- { id: university-of-waterloo, order: 19, name: University of Waterloo, logo: university-of-waterloo.svg }
+- { id: intact, order: 20, name: Intact, logo: intact.svg, size: 0.88 }
+- { id: mkb, order: 21, name: MKB, logo: mkb.png, size: 0.75 }

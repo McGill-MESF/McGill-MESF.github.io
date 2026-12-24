@@ -1,0 +1,39 @@
+---
+import Banner from '../components/Banner.astro';
+import Drawing from '../components/Drawing.astro';
+import EventFull from '../components/EventFull.astro';
+import Base from '../layouts/Base.astro';
+import { getEvents } from '../lib/site';
+const { upcoming, past } = await getEvents();
+---
+<Base title="Events" description="Office tours and campus sessions MESF, a STEM-focused club, has held with finance and investment firms.">
+  <Banner title="Events" intro="We visit firms at their offices and bring their people to campus to meet STEM students." />
+
+  <section class="band soft"><div class="wrap">
+    <div data-upcoming hidden={upcoming.length === 0}>
+      <h2>Coming up</h2>
+      <ul class="event-cards">{upcoming.map((e) => <EventFull event={e} />)}</ul>
+    </div>
+    <h2>Past events</h2>
+    <ul class="event-cards" data-past>{past.map((e) => <EventFull event={e} />)}</ul>
+    <p class="meta after-rows">Event photos: MESF</p>
+  </div></section>
+
+  <section class="band ink"><div class="wrap">
+    <h2>How we meet firms</h2>
+    <ul class="goals drawn">
+      <li><Drawing name="office" /><h3>At their offices</h3><p>We tour the workplace and hear from the people who work there.</p></li>
+      <li><Drawing name="lecture" /><h3>On campus</h3><p>Professionals come to present their work, and often stay to talk with students.</p></li>
+      <li><Drawing name="table" /><h3>In small groups</h3><p>Some meetings are private, for selected members of our team.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="band join"><div class="wrap stack">
+    <h2>Work at a firm our members should meet?</h2>
+    <p>We're glad to plan a visit or a campus session with you.</p>
+    <a class="btn white" href="/partners/#partner">Partner with us</a>
+  </div></section>
+</Base>
+<script>
+  import '../lib/move-events';
+</script>

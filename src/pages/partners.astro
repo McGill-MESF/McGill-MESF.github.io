@@ -1,0 +1,58 @@
+---
+import Banner from '../components/Banner.astro';
+import Drawing from '../components/Drawing.astro';
+import Sponsor from '../components/Sponsor.astro';
+import Base from '../layouts/Base.astro';
+import { firmLogo, getFirms, getPartners, getSettings, isoDate, shownAfter } from '../lib/site';
+const { contact, numbers } = await getSettings();
+const sponsors = (await getPartners()).filter((p) => p.data.type === 'sponsor');
+const firms = await getFirms();
+const mail = `mailto:${contact.sponsorship}?subject=${encodeURIComponent('Partnering with MESF')}`;
+---
+<Base title="Partners" description="MESF's sponsor, the firms our members have met, and how to work with us.">
+  <Banner title="Partners" intro="Our sponsor, the firms our members have met, and how to work with us." />
+
+  <section class="band"><div class="wrap">
+    <h2>Our sponsor</h2>
+    <div class="features">{sponsors.map((s) => <Sponsor sponsor={s.data} feature />)}</div>
+  </div></section>
+
+  <section class="band soft"><div class="wrap">
+    <div class="fits-head">
+      <h2>Firms we've hosted and visited</h2>
+      <p>These firms have met our members at an event. Taking part in one does not make a firm a sponsor.</p>
+    </div>
+    <ul class="firm-grid">
+      {firms.map((f) => ({ ...f, mark: firmLogo(f.logo, f.size) })).map((f) => (
+        <li hidden={!!shownAfter(f)} data-after={shownAfter(f)}>
+          <h3>{f.mark ? <img {...f.mark} alt={f.name} loading="lazy" /> : f.name}</h3>
+          <p class="more"><a href={`/events/#${(f.past[0] ?? f.upcoming[0])!.id}`} data-next={f.upcoming.length > 0 ? JSON.stringify(f.upcoming.map((e) => [e.data.date && isoDate(e.data.date), e.id])) : undefined}>See the event<span class="sr"> with {f.name}</span></a></p>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+
+  <section class="band ink"><div class="wrap">
+    <h2>Why work with us</h2>
+    <ul class="goals four drawn">
+      <li><Drawing name="talent" /><h3>High-calibre talent</h3><p>Our project and executive roles are selective, so you work with a curated group of very talented students.</p></li>
+      <li><Drawing name="globe" /><h3>A record at global firms</h3><p>Our members, past and present, have worked or interned at firms such as Citadel, Morgan Stanley and McKinsey.</p></li>
+      <li><Drawing name="code" /><h3>A STEM focus</h3><p>{numbers.members} members from the Faculties of Science and Engineering, often with strong quantitative, programming and modelling skills.</p></li>
+      <li><Drawing name="calendar" /><h3>Several ways to meet them</h3><p>We have run office tours, talks and networking sessions, on campus and at firms' offices.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="band join" id="partner"><div class="wrap">
+    <h2>Partner with us</h2>
+    <ul class="ways">
+      <li><h3>Host a visit</h3><p>Welcome our members to your office and show them how your teams work.</p></li>
+      <li><h3>Speak on campus</h3><p>Give a talk about your work, and stay to meet students afterwards.</p></li>
+      <li><h3>Sponsor the club</h3><p>Support our events and project teams.</p></li>
+    </ul>
+    <div class="actions"><a class="btn white" href={mail}>Email us</a><span>or write to <a href={mail}>{contact.sponsorship}</a></span></div>
+  </div></section>
+</Base>
+
+<script>
+  import '../lib/move-events';
+</script>

@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Comets from './Comets.astro';
+import Headline from './Headline.astro';
+import { findPhoto } from '../lib/site';
+interface Props { title: string; intro?: string; image?: CollectionEntry<'images'>['data'] }
+const { title, intro, image } = Astro.props;
+const src = image && findPhoto('places', image.file);
+---
+<div class:list={['banner', { 'has-photo': src }]}>
+  {src && image ? (
+    <div class="banner-photo"><Picture src={src} alt={image.alt} formats={['avif', 'webp']} widths={[640, 960, 1440, 1718]} sizes="100vw" quality={60} loading="eager" fetchpriority="high" /></div>
+  ) : (
+    <slot name="art"><Comets /></slot>
+  )}
+  <div class="wrap"><Headline text={title} />{intro && <p>{intro}</p>}</div>
+</div>

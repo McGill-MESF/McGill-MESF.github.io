@@ -1,0 +1,15 @@
+---
+/* The logo's two orbits, large, behind a page title. They draw themselves, a point of light runs one lap on each, then all rests.
+   Everything ends within 5 seconds; after that only scrolling turns them. */
+const orbits = [{ tilt: -24, rest: 0.64 }, { tilt: -58, rest: 0.55 }];
+const tail = [0.03, 0.07, 0.12, 0.18];
+---
+<svg class="comets" viewBox="0 0 900 900" aria-hidden="true">
+  {orbits.map(({ tilt, rest }, i) => (
+    <g transform={`rotate(${tilt} 450 450)`} style={`--rest: ${rest}px; --wait: ${i * 0.25}s`}>
+      <ellipse class="path" pathLength="1" cx="450" cy="450" rx="430" ry="155" />
+      {tail.map((len) => <ellipse class="tail" pathLength="1" cx="450" cy="450" rx="430" ry="155" stroke-dasharray={`${len} ${1 - len}`} style={`--len: ${len}px`} />)}
+      <ellipse class="head" pathLength="1" cx="450" cy="450" rx="430" ry="155" stroke-dasharray="0.0001 0.9999" style="--len: 0px" />
+    </g>
+  ))}
+</svg>

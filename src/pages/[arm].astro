@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import Banner from '../components/Banner.astro';
+import BuyoutExample from '../components/BuyoutExample.astro';
+import Drawing from '../components/Drawing.astro';
+import EventPhoto from '../components/EventPhoto.astro';
+import FieldArt from '../components/FieldArt.astro';
+import QuantExample from '../components/QuantExample.astro';
+import ResearchList from '../components/ResearchList.astro';
+import TermMark from '../components/TermMark.astro';
+import Base from '../layouts/Base.astro';
+import { findPhoto, getArms, getEvents, longDate } from '../lib/site';
+export async function getStaticPaths() {
+  return (await getArms()).map((arm) => ({ params: { arm: arm.id }, props: { arm } }));
+}
+interface Props { arm: CollectionEntry<'arms'> }
+const { arm } = Astro.props;
+const { theme } = arm.data;
+const photo = (await getEvents()).past
+  .flatMap((e) => e.data.photos.map((p) => ({ ...p, date: e.data.date, src: findPhoto('events', p.file) })))
+  .find((p) => p.file === arm.data.photo && p.src);
+const lead = (await getEntry(arm.data.lead))!;
+const items = (await getCollection('research', (r) => r.data.arm.id === arm.id))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title={arm.data.name} description={arm.data.summary}>
+  <Banner title={arm.data.name} intro={arm.data.summary}><FieldArt slot="art" theme={theme} /></Banner>
+
+  <section class="band"><div class:list={['wrap', photo ? 'beside' : 'split']}>
+    {photo && (
+      <figure>
+        <EventPhoto photo={photo} sizes="(max-width: 44rem) 90vw, 33rem" />
+        <figcaption>{[photo.caption, photo.date && longDate(photo.date)].filter(Boolean).join(', ')}</figcaption>
+      </figure>
+    )}
+    <div class="stack">
+      <h2>What this arm does</h2>
+      <p class="lead">{arm.data.intro}</p>
+      <p>Led by <a href={`/team/#${lead.id}`}>{lead.data.name}</a>, {lead.data.role}. Questions are welcome at <a href={`mailto:${lead.data.email}`}>{lead.data.email}</a>.</p>
+    </div>
+  </div></section>
+
+  {arm.data.program.length > 0 && (
+    <section class="band ink"><div class="wrap">
+      <h2>What teams work on</h2>
+      <ul class="goals drawn">
+        {arm.data.program.map((p) => <li><Drawing name={p.drawing} /><h3>{p.title}</h3><p>{p.text}</p></li>)}
+      </ul>
+    </div></section>
+  )}
+
+  <section class="band soft"><div class="wrap">
+    {theme === 'quant' ? <QuantExample /> : <BuyoutExample />}
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Terms you'll hear</h2>
+    <dl class="lines terms">{arm.data.terms.map((t) => <div class:list={{ marked: t.mark }}><dt>{t.mark && <TermMark mark={t.mark} />}<span>{t.term}</span></dt><dd>{t.meaning}</dd></div>)}</dl>
+  </div></section>
+
+  <section class="band soft"><div class="wrap split">
+    <h2>How project teams work</h2>
+    <div class="stack">
+      {arm.data.output && <p>{arm.data.output}</p>}
+      <p>Each project has one Project Leader and a number of Project Associates. The size of the team depends on the scope of the project.</p>
+      <p>Project roles are selective, and open to students from any faculty.</p>
+      <p><a href="/join/#projects">How to join a project team</a></p>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Published work</h2>
+    {items.length > 0
+      ? <ResearchList items={items} />
+      : <p class="lead" style="margin-top:1.25rem">Our members' papers and presentations will be published here as projects finish.</p>}
+    <p class="meta" style="margin-top:2.5rem">Student work, for educational purposes only. It is not investment advice.</p>
+  </div></section>
+</Base>
