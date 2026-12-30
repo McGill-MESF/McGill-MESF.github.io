@@ -1,0 +1,17 @@
+# type: sponsor = our official sponsor. hosted = a firm we have hosted or visited.
+# Do not list a firm as a sponsor unless it has agreed.
+# Hosted firms and their events appear on the site from the event files. This list only adds their logos.
+- id: official-sponsor
+  order: 1
+  type: sponsor
+  name: Squarepoint Capital
+  url: https://www.squarepoint-capital.com/
+  logo: squarepoint.png    # file name inside src/assets/partners/
+  description: Squarepoint Capital sponsors MESF. It is a global investment firm that trades using quantitative research and technology, and its team has met our members on campus.
+
+- { id: national-bank, order: 2, type: hosted, name: National Bank of Canada, logo: national-bank-of-canada.svg }
+- { id: squarepoint, order: 3, type: hosted, name: Squarepoint Capital, logo: squarepoint.png, size: 1.25 }
+- { id: valsoft, order: 4, type: hosted, name: Valsoft, logo: valsoft.svg }
+- { id: la-caisse, order: 5, type: hosted, name: La Caisse, logo: la-caisse.svg }
+- { id: raymond-james, order: 6, type: hosted, name: Raymond James, logo: raymond-james.svg, size: 0.85 }
+- { id: td-bank, order: 7, type: hosted, name: TD Bank, logo: td-bank.svg, size: 0.66 }

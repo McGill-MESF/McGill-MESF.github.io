@@ -1,0 +1,9 @@
+---
+import { getSettings } from '../lib/site';
+interface Props { what: string }
+const { what } = Astro.props;
+if (!(await getSettings()).preview) {
+  throw new Error(`Cannot build the live site: "${what}" is still missing. Fill it in, or set preview: true in src/content/settings.yaml.`);
+}
+---
+<span class="placeholder">[PLACEHOLDER: {what}]</span>

@@ -1,0 +1,150 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Sponsor from '../components/Sponsor.astro';
+import Base from '../layouts/Base.astro';
+import FirmEvents from '../components/FirmEvents.astro';
+import AlumniFirms from '../components/AlumniFirms.astro';
+import EventPhoto from '../components/EventPhoto.astro';
+import Comets from '../components/Comets.astro';
+import Headline from '../components/Headline.astro';
+import Orbits from '../components/Orbits.astro';
+import Recruitment from '../components/Recruitment.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import { clubName, findPhoto, getArms, getEvents, getFirms, getPartners, getSettings, isoDate, longDate, shownAfter } from '../lib/site';
+
+const { contact, numbers } = await getSettings();
+const arms = await getArms();
+const sponsors = (await getPartners()).filter((p) => p.data.type === 'sponsor');
+
+const { upcoming, past } = await getEvents();
+const firms = await getFirms();
+const logoOf = (name: string) => {
+  const firm = firms.find((f) => f.upcoming.some((e) => e.data.firm === name));
+  return { logo: firm?.logo, size: firm?.size };
+};
+const teamSize = (await getCollection('team')).length;
+const newestResearch = (await getCollection('research'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const hero = (await getEntry('images', 'hero'))!.data;
+const heroFile = findPhoto('places', hero.file)!;
+
+// The members photo comes from the La Caisse event.
+const MEMBERS_PHOTO = '2025-09-11-la-caisse-group-lobby.jpg';
+const photos = past.flatMap((e) =>
+  e.data.photos.map((p) => ({ ...p, date: e.data.date, src: findPhoto('events', p.file) })),
+);
+const membersPhoto = photos.find((p) => p.file === MEMBERS_PHOTO && p.src);
+const caption = (p: { caption?: string | null; date?: Date | null }) =>
+  [p.caption, p.date && longDate(p.date)].filter(Boolean).join(', ');
+
+const spelled = ['no', 'one', 'two', 'three', 'four', 'five'];
+---
+<Base description="A free, STEM-focused student club connecting engineering and science students to careers in finance, through project teams and events with finance firms.">
+  <div class="hero">
+    <div class="hero-photo">
+      <Picture src={heroFile} alt={hero.alt} formats={['avif', 'webp']} widths={[960, 1440, 1920, 2560]} sizes="max(100vw, 178vh)" quality={62} loading="eager" fetchpriority="high" />
+    </div>
+    <Comets />
+    <div class="wrap">
+      <Headline text="Where engineers and scientists learn finance by doing it." />
+      <p>{clubName} is a <span class="nowrap">STEM-focused</span> student club that connects its members to careers in finance, through project teams and time with the firms themselves.</p>
+      <div class="actions"><a class="btn" href="/join/">Join MESF</a><a class="btn light" href="/partners/#partner">Partner with us</a></div>
+    </div>
+  </div>
+
+  <ul class="wrap proof">
+    <li><a href="#arms"><strong>{arms.length}</strong><span>project arms, {arms.map((a) => a.data.short).join(' and ')}</span></a></li>
+    <li><a href="/partners/"><strong>{numbers.firms}</strong><span>firms partnered with</span></a></li>
+    <li><a href="/about/"><strong>{numbers.members}</strong><span>members from the Faculties of Science and Engineering</span></a></li>
+    <li><a href="/team/"><strong>{teamSize}</strong><span>people on our team</span></a></li>
+  </ul>
+
+  <section class="band">
+    <div class:list={['wrap', { beside: membersPhoto }]}>
+      {membersPhoto?.src && (
+        <figure>
+          <EventPhoto photo={membersPhoto} sizes="(max-width: 44rem) 90vw, 40rem" />
+          <figcaption>{caption(membersPhoto)}</figcaption>
+        </figure>
+      )}
+      <div class="stack">
+        <h2>STEM students are rarely told finance is an option.</h2>
+        <p class="lead">Yet they have great problem-solving skills and think quantitatively, and both are a great fit for finance.</p>
+        <p>The work often starts with what you already study. For example, statistics, optimization, numerical methods and software engineering are used in quantitative research, trading and risk. Civil, mechanical and electrical backgrounds can matter when investors fund infrastructure. These are only examples: whatever your STEM degree, the way you think carries over.</p>
+        <p>MESF shows you what those jobs involve, introduces you to people who do them, and gives you projects to learn on.</p>
+        <p><a href="/about/">More about the club</a></p>
+      </div>
+    </div>
+  </section>
+
+  <AlumniFirms />
+
+  <section class="band" id="arms">
+    <div class="wrap">
+      <h2>{`${spelled[arms.length]![0]!.toUpperCase()}${spelled[arms.length]!.slice(1)}`} arms, one club</h2>
+      <div class="arms-grid">
+        {arms.map((arm, i) => (
+          <div class={`arm a${i + 1}`}>
+            <h3>{arm.data.name}</h3>
+            <p>{arm.data.summary}</p>
+            <p><a href={`/${arm.id}/`}>See {arm.data.name}</a></p>
+          </div>
+        ))}
+        <Orbits />
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink" id="sponsor">
+    <div class="wrap">
+      <h2>Our sponsor</h2>
+      <div class="features">{sponsors.map((s) => <Sponsor sponsor={s.data} feature />)}</div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div data-upcoming hidden={upcoming.length === 0}>
+        <h2>Coming up</h2>
+        <ul class="firm-grid short">{upcoming.map((e) => (
+          <li data-date={e.data.date ? isoDate(e.data.date) : undefined}><FirmEvents {...logoOf(e.data.firm)} name={e.data.firm} events={[e]} /></li>
+        ))}</ul>
+      </div>
+      <div class="head-row">
+        <h2>Firms we've hosted and visited</h2>
+        <a class="btn line" href="/events/">See all events</a>
+      </div>
+      <ul class="firm-grid short">{firms.map((f) => (
+        <li hidden={!!shownAfter(f)} data-after={shownAfter(f)}><FirmEvents name={f.name} logo={f.logo} size={f.size} events={f.past} upcoming={f.upcoming} /></li>
+      ))}</ul>
+      <div class="partner-cta actions"><a class="btn line" href="/partners/#partner">Partner with us</a><span>or write to <a href={`mailto:${contact.sponsorship}`}>{contact.sponsorship}</a></span></div>
+    </div>
+  </section>
+
+  {newestResearch.length > 0 && (
+    <section class="band">
+      <div class="wrap">
+        <h2>Latest research</h2>
+        <ul class="papers">{newestResearch.map((item) => <ResearchCard item={item} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="band join">
+    <div class="wrap">
+      <h2>Two ways to join</h2>
+      <ul class="ways two">
+        <li><h3>Join as a member</h3><p>Free and open to all McGill students. Come to workshops and project presentations.</p></li>
+        <li><h3>Join the team as an associate</h3><p>Work with a Project Leader and other associates on one project. These roles are selective. <Recruitment /></p></li>
+      </ul>
+      <a class="btn white" href="/join/">Join MESF</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../lib/move-events';
+</script>

@@ -1,0 +1,50 @@
+---
+/* The drawing behind the title of a research page. Decoration only: the numbers are random.
+   quant: simulated price paths and the bell curve they settle into. fund: a stock chart. */
+import { line, normal, pricePaths, random } from '../lib/draw';
+interface Props { theme: 'quant' | 'fund' }
+const { theme } = Astro.props;
+
+const y = (p: number) => 190 - (p - 104) * 2.9;
+const ending = (p: number[]) => Math.abs(p.at(-1)! - 128); // the red path is the one that ends nearest 128
+const paths = pricePaths(34, 90, 0.04, 0.22, 11).sort((a, b) => ending(a) - ending(b)).map((p) => line(p.map((v, i) => [i * 7.6, y(v)])));
+const bell = line(Array.from({ length: 81 }, (_, i) => {
+  const p = 40 + i * 1.6;
+  return [696 + 165 * Math.exp(-(((p - 104) / 23) ** 2) / 2), y(p)];
+}));
+
+const z = normal(5);
+const u = random(9);
+let last = 0;
+const candles = Array.from({ length: 40 }, (_, i) => {
+  const open = last;
+  const close = open + 5.4 + z() * 17;
+  last = close;
+  return { x: 20 + i * 22, open, close, high: Math.max(open, close) + u() * 14, low: Math.min(open, close) - u() * 14, volume: 14 + u() * 46 };
+});
+const top = Math.max(...candles.map((c) => c.high));
+const bottom = Math.min(...candles.map((c) => c.low));
+const cy = (v: number) => 14 + ((top - v) / (top - bottom)) * 270;
+const average = line(candles.slice(7).map((c, i) => [c.x, cy(candles.slice(i, i + 8).reduce((s, k) => s + k.close, 0) / 8)]));
+---
+<svg class={`field-art ${theme}`} viewBox="0 0 900 380" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  {theme === 'quant' ? (
+    <>
+      <path class="axis" d="M0 190H880M692 8V372" />
+      {paths.map((d, i) => <path class:list={['walk', { lead: i === 0 }]} pathLength="1" d={d} style={`--i: ${i}`} />).reverse()}
+      <path class="bell" pathLength="1" d={bell} />
+    </>
+  ) : (
+    <>
+      <path class="axis" d="M0 20H900M0 110H900M0 200H900M0 290H900" />
+      {candles.map((c, i) => (
+        <g class:list={['candle', { down: c.close < c.open }]} style={`--i: ${i}`}>
+          <path d={`M${c.x} ${cy(c.high).toFixed(1)}V${cy(Math.max(c.open, c.close)).toFixed(1)}M${c.x} ${cy(Math.min(c.open, c.close)).toFixed(1)}V${cy(c.low).toFixed(1)}`} />
+          <rect x={c.x - 6} width="12" y={cy(Math.max(c.open, c.close)).toFixed(1)} height={Math.max(2, Math.abs(cy(c.open) - cy(c.close))).toFixed(1)} />
+          <rect class="volume" x={c.x - 6} width="12" y={(376 - c.volume).toFixed(1)} height={c.volume.toFixed(1)} />
+        </g>
+      ))}
+      <path class="average" pathLength="1" d={average} />
+    </>
+  )}
+</svg>

@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../assets/logos/mesf-wordmark-white.png';
+import { getArms } from '../lib/site';
+const arms = await getArms();
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => (path === href.replace(/\/$/, '') ? 'page' : undefined);
+const inResearch = arms.some((a) => current(`/${a.id}/`));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="MESF home">
+      <Image src={wordmark} alt="" width={168} densities={[1, 2, 3]} loading="eager" />
+    </a>
+    <nav class="wide" aria-label="Main">
+      <a href="/about/" aria-current={current('/about/')}>About</a>
+      <a href="/team/" aria-current={current('/team/')}>Team</a>
+      <details class="menu" data-menu>
+        <summary class:list={{ active: inResearch }}>Research<svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></summary>
+        <ul>{arms.map((a) => <li><a href={`/${a.id}/`} aria-current={current(`/${a.id}/`)}>{a.data.name}</a></li>)}</ul>
+      </details>
+      <a href="/events/" aria-current={current('/events/')}>Events</a>
+      <a href="/partners/" aria-current={current('/partners/')}>Partners</a>
+    </nav>
+    <a class="btn light" href="/join/" aria-current={current('/join/')}>Join MESF</a>
+    <details class="menu narrow" data-menu>
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/team/">Team</a></li>
+          {arms.map((a) => <li><a href={`/${a.id}/`}>{a.data.name}</a></li>)}
+          <li><a href="/events/">Events</a></li>
+          <li><a href="/partners/">Partners</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('[data-menu]');
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus.forEach((m) => {
+      if (!m.open) return;
+      m.open = false;
+      m.querySelector('summary')?.focus();
+    });
+  });
+  document.addEventListener('click', (e) => menus.forEach((m) => { if (!m.contains(e.target as Node)) m.open = false; }));
+  menus.forEach((m) => m.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !m.contains(e.relatedTarget as Node)) m.open = false;
+  }));
+</script>

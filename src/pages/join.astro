@@ -1,0 +1,36 @@
+---
+import { getEntry } from 'astro:content';
+import Banner from '../components/Banner.astro';
+import Drawing from '../components/Drawing.astro';
+import Recruitment from '../components/Recruitment.astro';
+import Base from '../layouts/Base.astro';
+import { getSettings } from '../lib/site';
+const { recruitment: r } = await getSettings();
+const image = (await getEntry('images', 'join'))!.data;
+---
+<Base title="Join" description="Join MESF, a STEM-focused finance club, as a member, or join the team as an associate.">
+  <Banner title="Join MESF" intro="A STEM-focused club, free and open to all McGill students." image={image} />
+
+  <section class="band soft"><div class="wrap">
+    <h2>Two ways to join</h2>
+    <ul class="options drawn">
+      <li id="members">
+        <Drawing name="community" />
+        <h3>Join as a member</h3>
+        <p>No selection, and no finance background needed. Come to our workshops and project presentations.</p>
+        <p class="act"><a class="btn" href={r.memberForm}>Become a member</a></p>
+      </li>
+      <li id="projects">
+        <Drawing name="work" />
+        <h3>Join the team as an associate</h3>
+        <p>Work on a quantitative or fundamental finance project with a Project Leader. These roles are selective.</p>
+        <p class="act">
+          {r.status === 'open'
+            ? <a class="btn" href={r.recruitmentForm!}>Apply to the team</a>
+            : <span class="btn off" role="link" aria-disabled="true" aria-describedby="team-status">{r.status === 'soon' ? 'Coming soon' : 'Closed for now'}</span>}
+          <span class="meta" id="team-status"><Recruitment /></span>
+        </p>
+      </li>
+    </ul>
+  </div></section>
+</Base>

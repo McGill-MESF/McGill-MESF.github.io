@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Placeholder from './Placeholder.astro';
+import { findPhoto } from '../lib/site';
+interface Props { sponsor: CollectionEntry<'partners'>['data']; feature?: boolean }
+const { sponsor, feature = false } = Astro.props;
+const { name, url, logo, description } = sponsor;
+const file = logo ? findPhoto('partners', logo) : undefined;
+if (logo && !file) throw new Error(`The sponsor logo "${logo}" is not in src/assets/partners/.`);
+---
+<div class:list={['sponsor', { feature }]}>
+  <div class="sponsor-mark">
+  {!name ? <p><Placeholder what="sponsor name and logo" /></p>
+    : file ? <img class="sponsor-logo" src={file.src} width={file.width} height={file.height} alt={name} />
+    : <p class="sponsor-name">{name}</p>}
+  </div>
+  <div class="stack">
+  <p class:list={{ lead: feature }}>{description ?? <Placeholder what="approved sponsor wording and link" />}</p>
+  {name && url && <p><a class:list={{ 'btn line': feature }} href={url}>Visit {name}</a></p>}
+  </div>
+</div>

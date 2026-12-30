@@ -1,0 +1,33 @@
+# Site-wide settings. Text after a # is a note and never appears on the site.
+- id: site
+
+  # true  = preview: shows yellow placeholders, and hides the site from search engines.
+  # false = live: the build stops if the sponsor details are missing. Missing dates are left out.
+  preview: true
+
+  # RECRUITMENT: "status" is for joining the team: soon (grey button), open or closed (grey button).
+  recruitment:
+    status: soon
+    memberForm: https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=cZYxzedSaEqvqfz4-J8J6tjyvmsdJ9lIrBatDjB_IC5UN0w2VDNUSEFXUlRPUE5QSFBTSlVaSTRZTi4u
+    recruitmentForm:     # the form to join the team: paste its link here before switching to open
+
+  # The numbers on the homepage. The size of the team is counted from team.yaml.
+  numbers:
+    firms: 7+
+    members: 80+
+
+  # Shown on the Team page. Update it every year.
+  teamTerm: 2026-2027
+
+  # Shown in the footer, one line each.
+  address:
+    - McConnell Engineering Building,
+    - 3480 University Street
+    - H3A 0E9 Montreal, Quebec
+
+  contact:
+    sponsorship: mesf.vpoutreach@mcgilleus.ca
+
+  social:
+    linkedin: https://www.linkedin.com/company/mcgill-engineering-students-in-finance/
+    instagram: https://www.instagram.com/mcgillesf/

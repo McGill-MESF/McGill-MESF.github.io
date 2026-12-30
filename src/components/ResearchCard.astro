@@ -1,0 +1,19 @@
+---
+import { stat } from 'node:fs/promises';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { isoDate, longDate } from '../lib/site';
+interface Props { item: CollectionEntry<'research'> }
+const { title, type, date, authors, summary, pdf, arm } = Astro.props.item.data;
+const armEntry = await getEntry(arm);
+const { size } = await stat(`public/research/${pdf}`).catch(() => {
+  throw new Error(`"${title}" points to ${pdf}, but that file is not in public/research/.`);
+});
+const fileSize = size < 1_000_000 ? `${Math.max(1, Math.round(size / 1000))} KB` : `${(size / 1_000_000).toFixed(1)} MB`;
+---
+<li class="paper" data-type={type} data-year={date.getUTCFullYear()}>
+  <p class="meta">{armEntry?.data.name}, {type}, <time datetime={isoDate(date)}>{longDate(date)}</time></p>
+  <h3>{title}</h3>
+  <p class="meta">{authors.join(', ')}</p>
+  <p>{summary}</p>
+  <p><a href={`/research/${pdf}`}>Open the {type}<span class="sr">: {title}</span> (PDF, {fileSize})</a></p>
+</li>

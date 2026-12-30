@@ -1,0 +1,65 @@
+---
+// A worked example for the fundamental arm: a leveraged buyout. Change the inputs and the chart, table and text follow.
+const years = 5;
+const buy = { profit: 12.5, multiple: 8, debt: 50 }; // $ million; the price is profit x multiple
+const sell = { profit: 17, multiple: 8, debt: 20 };
+const lowMultiple = 6; // the "what if" in the text
+
+const deal = (d: typeof buy) => {
+  const price = d.profit * d.multiple;
+  return { ...d, price, equity: price - d.debt };
+};
+const start = deal(buy);
+const end = deal(sell);
+const low = deal({ ...sell, multiple: lowMultiple });
+const yearly = (equity: number) => (equity / start.equity) ** (1 / years) - 1;
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+const usd = (n: number) => `$${Math.round(n)} million`;
+const bars = [{ label: 'Bought', d: start, x: 85 }, { label: `Sold, year ${years}`, d: end, x: 245 }];
+const h = (v: number) => (v / 150) * 235;
+const rows: [string, string, string][] = [
+  ['Yearly operating profit', start.profit.toFixed(1), end.profit.toFixed(1)],
+  ['Price, as a multiple of profit', `${start.multiple}×`, `${end.multiple}×`],
+  ['Price of the company', start.price.toFixed(1), end.price.toFixed(1)],
+  ['Debt', start.debt.toFixed(1), end.debt.toFixed(1)],
+];
+---
+<div class="example">
+  <div class="stack">
+    <h2>A small example: does a buyout pay off?</h2>
+    <p>A private equity firm buys a company, partly with its own money and partly with debt. The company's cash pays down the debt, and the firm sells it a few years later. This is called a leveraged buyout.</p>
+    <p class="formula"><span class="sr">Yearly return equals money out divided by money in, to the power of 1 over n, minus 1.</span><span aria-hidden="true">Return = (<i>Out</i> / <i>In</i>)<sup>1/<i>n</i></sup> − 1</span></p>
+    <p class="meta">In is the firm's own money at the start, Out is what it keeps after repaying the debt, and n is the number of years.</p>
+  </div>
+  <figure class="chart">
+    <svg viewBox="0 0 400 300" role="img" aria-label={`Bar chart. Bought for ${usd(start.price)}: ${usd(start.debt)} of debt and ${usd(start.equity)} of the firm's own money. Sold for ${usd(end.price)}: ${usd(end.debt)} repays debt and the firm keeps ${usd(end.equity)}.`}>
+      {[0, 50, 100, 150].map((v) => <><path class="grid" d={`M40 ${265 - h(v)}H396`} /><text x="34" y={270 - h(v)} text-anchor="end">{v}</text></>)}
+      {bars.map(({ label, d, x }) => (
+        <>
+          <rect class="bar" x={x} width="90" y={265 - h(d.debt)} height={h(d.debt)} />
+          <rect class="bar lead" x={x} width="90" y={265 - h(d.price)} height={h(d.equity)} />
+          <text class="on" x={x + 45} y={270 - h(d.debt) / 2} text-anchor="middle">Debt {d.debt}</text>
+          <text class="on" x={x + 45} y={270 - h(d.debt) - h(d.equity) / 2} text-anchor="middle">Own {d.equity}</text>
+          <text x={x + 45} y="287" text-anchor="middle">{label}</text>
+        </>
+      ))}
+    </svg>
+    <figcaption>Price of the company, in $ million, split into debt and the firm's own share.</figcaption>
+  </figure>
+  <div class="ledger" tabindex="0" role="region" aria-label="Buyout table">
+    <table>
+      <caption class="sr">Leveraged buyout of a made-up company, in $ million</caption>
+      <thead><tr><th scope="col">$ million</th><th scope="col">Bought</th><th scope="col">Sold</th></tr></thead>
+      <tbody>{rows.map(([name, a, b]) => <tr><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+      <tfoot>
+        <tr><th scope="row">The firm's own share</th><td>{start.equity.toFixed(1)}</td><td>{end.equity.toFixed(1)}</td></tr>
+        <tr><th scope="row">Return per year, over {years} years</th><td></td><td>{pct(yearly(end.equity))}</td></tr>
+      </tfoot>
+    </table>
+  </div>
+  <div class="stack takeaway">
+    <h3>What it shows</h3>
+    <p>The firm turns {usd(start.equity)} into {usd(end.equity)}, about {pct(yearly(end.equity))} a year. Part of that comes from higher profit, and part from paying down debt. But if the next buyer pays only {lowMultiple} times profit instead of {end.multiple}, the return falls to {pct(yearly(low.equity))}. A good project tests assumptions like that one.</p>
+    <p class="meta">A made-up company, before fees and taxes on the sale, for illustration only. It is not investment advice.</p>
+  </div>
+</div>

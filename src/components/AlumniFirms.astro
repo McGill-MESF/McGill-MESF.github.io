@@ -1,0 +1,27 @@
+---
+// The wall of firms and universities where alumni work. Hidden on the live site while the list is empty.
+import { getCollection } from 'astro:content';
+import Placeholder from './Placeholder.astro';
+import { firmLogo, getSettings } from '../lib/site';
+interface Props { soft?: boolean }
+const { soft = true } = Astro.props;
+const { preview } = await getSettings();
+const firms = (await getCollection('alumniFirms'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => ({ name: data.name, logo: firmLogo(data.logo, data.size) }));
+const samples = firms.length === 0 && preview ? [1, 2, 3, 4, 5, 6] : [];
+---
+{(firms.length > 0 || samples.length > 0) && (
+  <section class:list={['band alumni', { soft, ruled: !soft }]}>
+    <div class="wrap">
+      <div class="stack">
+        <h2>Where our alumni go</h2>
+        <p>MESF members, past and present, have worked full-time, interned or studied at these firms and universities.</p>
+      </div>
+      <ul class="wall">
+        {firms.map((f, i) => <li style={`--i: ${i}`}>{f.logo ? <img {...f.logo} alt={f.name} loading="lazy" /> : f.name}</li>)}
+        {samples.map((n) => <li><Placeholder what={`alumni firm ${n}`} /></li>)}
+      </ul>
+    </div>
+  </section>
+)}

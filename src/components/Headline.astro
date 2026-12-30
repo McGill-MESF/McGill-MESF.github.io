@@ -1,0 +1,6 @@
+---
+// The main title of a page. Each word sits in its own span so it can rise into place (.words in global.css).
+interface Props { text: string }
+const words = Astro.props.text.split(' ');
+---
+<h1 class="words">{words.map((w, i) => <Fragment><span class="word"><span style={`--i: ${i}`}>{w}</span></span>{' '}</Fragment>)}</h1>

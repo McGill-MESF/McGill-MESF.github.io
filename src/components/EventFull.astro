@@ -1,0 +1,32 @@
+---
+// One event as a card on the Events page: the firm and text first, then its photos, all the same size.
+import { render, type CollectionEntry } from 'astro:content';
+import EventPhoto from './EventPhoto.astro';
+import Placeholder from './Placeholder.astro';
+import { findFirm, findPhoto, firmLogo, getSettings, isoDate, longDate } from '../lib/site';
+interface Props { event: CollectionEntry<'events'> }
+const { event } = Astro.props;
+const { date, when, firm, title, format, place } = event.data;
+const { Content } = await render(event);
+const { preview } = await getSettings();
+const partner = await findFirm(firm);
+const logo = firmLogo(partner?.logo, partner?.size);
+const photos = event.data.photos.flatMap((p) => {
+  const src = findPhoto('events', p.file);
+  return src ? [{ ...p, src }] : [];
+});
+---
+<li class={`event has-${Math.min(photos.length, 3)}`} id={event.id} data-date={date ? isoDate(date) : undefined}>
+  <div class="event-text">
+    <div>
+      <h3>{logo ? <img {...logo} alt={firm} /> : firm}</h3>
+      <p class="event-date">{when ?? (date && <time datetime={isoDate(date)}>{longDate(date)}</time>)}{!date && preview && <> <Placeholder what={when ? 'year' : 'date'} /></>}</p>
+    </div>
+    <div>
+      <p class="event-title">{title === format ? format : title}</p>
+      <Content />
+      <p class="meta">{[title !== format && format, place].filter(Boolean).join('. ')}</p>
+    </div>
+  </div>
+  {photos.map((p) => <EventPhoto photo={p} sizes="(max-width: 44rem) 90vw, (max-width: 72rem) 45vw, 22rem" />)}
+</li>

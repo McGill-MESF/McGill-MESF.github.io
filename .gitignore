@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+.claude/settings.local.json
+
+# Internal: the brief and original files. The repository may become public.
+ressources/
+proposal/
+TODO.md
+
+# Event photos stay out of Git until the people and firms shown have agreed.
+# To allow one, add a line below such as:  !src/assets/events/my-photo.jpg
+src/assets/events/*
+!src/assets/events/README.md
+!src/assets/events/2025-09-11-la-caisse-group-atrium.jpg
+!src/assets/events/2025-09-11-la-caisse-group-lobby.jpg
+!src/assets/events/2026-03-17-squarepoint-audience-cropped.jpg
+!src/assets/events/2026-03-17-squarepoint-talk-cropped.jpg
+!src/assets/events/national-bank-2025-boardroom-discussion.jpg
+!src/assets/events/national-bank-2025-trading-floor-ceiling.jpg
+!src/assets/events/national-bank-boardroom.jpg
+!src/assets/events/national-bank-group-stairs.jpg
+!src/assets/events/squarepoint-lecture-hall-merch.jpg
+!src/assets/events/squarepoint-lecture-hall-networking.jpg
+!src/assets/events/squarepoint-lecture-hall-talk.jpg

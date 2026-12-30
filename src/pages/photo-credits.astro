@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Banner from '../components/Banner.astro';
+import Credit from '../components/Credit.astro';
+import Base from '../layouts/Base.astro';
+const images = await getCollection('images');
+---
+<Base title="Photo credits" description="Credits for the photos used on the MESF website.">
+  <Banner title="Photo credits" />
+  <section class="band"><div class="wrap">
+    <ul class="lines">
+      {images.map(({ data }) => <li><p>{data.alt}</p><p class="meta"><Credit image={data} /></p></li>)}
+      <li><p>All event photos</p><p class="meta">Photo: MESF</p></li>
+    </ul>
+  </div></section>
+</Base>

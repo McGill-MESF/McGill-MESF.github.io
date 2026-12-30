@@ -1,0 +1,6 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { image: CollectionEntry<'images'>['data'] }
+const { creditName, creditUrl, creditSource } = Astro.props.image;
+---
+Photo: {creditUrl ? <a href={creditUrl}>{creditName}</a> : creditName}{creditSource && ` / ${creditSource}`}
